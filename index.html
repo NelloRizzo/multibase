@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerazione in Diverse Basi - Visualizzatore Interattivo</title>
+    <meta name="description" content="Visualizzatore interattivo per comprendere il funzionamento della numerazione nelle diverse basi (binario, ottale, decimale, esadecimale)">
+    
+    <!-- Preload per performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./src/styles/index.scss">
+    
+    <!-- Meta tags per social media -->
+    <meta property="og:title" content="Numerazione in Diverse Basi - Visualizzatore Interattivo">
+    <meta property="og:description" content="Comprendi il funzionamento della numerazione in base 2, 8, 10, 16 con questo strumento interattivo">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/og-image.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Numerazione in Diverse Basi">
+    <meta name="twitter:description" content="Visualizzatore interattivo per le basi numeriche">
+</head>
+<body>
+    <div id="root">
+        <!-- Loading placeholder -->
+        <div class="container" style="height: 100vh; display: flex; justify-content: center; align-items: center;">
+            <div class="text--center">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🔢</div>
+                <h2>Caricamento Visualizzatore Numerico...</h2>
+                <p>Sto preparando l'ambiente interattivo per te</p>
+                <div style="margin-top: 2rem;">
+                    <div style="display: inline-block; width: 40px; height: 4px; background: #3498db; border-radius: 2px; animation: pulse 1.5s ease-in-out infinite;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+        <div class="container" style="padding: 2rem; text-align: center;">
+            <h1>JavaScript Richiesto</h1>
+            <p>Questa applicazione richiede JavaScript per funzionare correttamente.</p>
+            <p>Per favore, abilita JavaScript nel tuo browser e ricarica la pagina.</p>
+        </div>
+    </noscript>
+
+    <style>
+        /* Stili minimali per il loading e noscript */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+    </style>
+
+    <!-- Script principale React con TypeScript -->
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

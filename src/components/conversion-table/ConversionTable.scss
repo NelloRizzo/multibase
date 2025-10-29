@@ -1,0 +1,352 @@
+@import '../../variables';
+@import '../../mixins';
+
+.conversion-table {
+  &__subtitle {
+    color: $text-secondary;
+    font-size: $font-size-base;
+    margin-top: $spacing-xs;
+  }
+}
+
+.conversion-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  background: rgba($primary-color, 0.05);
+  border-radius: $border-radius-md;
+  border: 1px solid $border-color;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+  }
+
+  &__item {
+    @include flex-between;
+    gap: $spacing-sm;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-xs;
+    }
+  }
+
+  &__label {
+    font-weight: 600;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  &__value {
+    font-weight: bold;
+    color: $text-primary;
+    font-family: 'Courier New', monospace;
+    font-size: $font-size-base;
+
+    &--highlight {
+      background: rgba($primary-color, 0.1);
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $border-radius-sm;
+    }
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-bottom: $spacing-xl;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+}
+
+.conversion-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $surface-color;
+
+  th, td {
+    padding: $spacing-md;
+    text-align: left;
+    border-bottom: 1px solid $border-color;
+    
+    @include mobile {
+      padding: $spacing-sm;
+    }
+  }
+
+  th {
+    background: lighten($background-color, 2%);
+    font-weight: 600;
+    color: $text-primary;
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid $border-color;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.conversion-table__row {
+  transition: all $transition-fast;
+
+  &:hover {
+    background: rgba($primary-color, 0.03);
+  }
+
+  &--current {
+    background: linear-gradient(135deg, rgba($primary-color, 0.08), rgba($primary-color, 0.04)) !important;
+    border-left: 4px solid $primary-color;
+    
+    td:first-child {
+      font-weight: 600;
+    }
+  }
+}
+
+.base-name {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-weight: 600;
+
+  &__color-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+
+.base-value {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: $primary-color;
+  background: rgba($primary-color, 0.1);
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: $font-size-sm;
+}
+
+.base-symbols {
+  font-family: 'Courier New', monospace;
+  color: $text-secondary;
+  font-size: $font-size-sm;
+}
+
+.representation {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  &__value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: $font-size-base;
+    color: $text-primary;
+    background: rgba($text-primary, 0.05);
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    letter-spacing: 0.5px;
+  }
+
+  &__badge {
+    background: $secondary-color;
+    color: white;
+    padding: 2px $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}
+
+.decimal-value {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  color: $secondary-color;
+  font-size: $font-size-base;
+}
+
+.current-base-details {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+  background: linear-gradient(135deg, rgba($primary-color, 0.03), rgba($secondary-color, 0.03));
+  border-radius: $border-radius-lg;
+  border: 1px solid $border-color;
+
+  &__title {
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+    font-size: $font-size-lg;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: $spacing-xl;
+    
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+    }
+  }
+}
+
+.base-characteristics {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.characteristic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm;
+  background: $surface-color;
+  border-radius: $border-radius-md;
+  border: 1px solid $border-color;
+
+  &__label {
+    font-weight: 600;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  &__value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: $primary-color;
+    background: rgba($primary-color, 0.1);
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
+  }
+}
+
+.base-explanation {
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: $text-primary;
+  }
+
+  strong {
+    color: $text-primary;
+  }
+}
+
+.visual-comparison {
+  &__title {
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+    font-size: $font-size-lg;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $spacing-md;
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    padding: $spacing-lg;
+    border-radius: $border-radius-lg;
+    border: 2px solid $border-color;
+    border-left: 6px solid;
+    transition: all $transition-normal;
+    background: $surface-color;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &--current {
+      border-color: $primary-color;
+      background: linear-gradient(135deg, rgba($primary-color, 0.08), rgba($primary-color, 0.04));
+    }
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+
+  &__base-name {
+    font-weight: 600;
+    font-size: $font-size-base;
+  }
+
+  &__current-badge {
+    background: $secondary-color;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-sm;
+    font-weight: bold;
+  }
+
+  &__value {
+    font-family: 'Courier New', monospace;
+    font-size: $font-size-xl;
+    font-weight: bold;
+    color: $text-primary;
+    text-align: center;
+    margin-bottom: $spacing-sm;
+    word-break: break-all;
+  }
+
+  &__info {
+    text-align: center;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+// Responsive table
+@include mobile {
+  .conversion-table__table {
+    font-size: $font-size-sm;
+    
+    th, td {
+      padding: $spacing-xs $spacing-sm;
+    }
+  }
+
+  .representation {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-xs;
+  }
+}
+
+// Animazioni
+.conversion-table__row {
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

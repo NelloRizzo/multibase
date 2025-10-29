@@ -1,0 +1,55 @@
+.number-display {
+  font-family: 'Courier New', monospace;
+  font-size: $font-size-xxl;
+  font-weight: bold;
+  text-align: center;
+  padding: $spacing-lg;
+  background-color: $surface-color;
+  border-radius: $border-radius-lg;
+  border: 2px solid $border-color;
+  margin-bottom: $spacing-lg;
+  transition: all $transition-normal;
+
+  &--changing {
+    @include digit-highlight;
+  }
+}
+
+.digit {
+  display: inline-block;
+  transition: all $transition-fast;
+  position: relative;
+
+  &--changing {
+    @include digit-highlight($secondary-color);
+    color: darken($secondary-color, 20%);
+    font-weight: bold;
+  }
+}
+
+.conversion-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: $spacing-lg;
+
+  th, td {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    border-bottom: 1px solid $border-color;
+  }
+
+  th {
+    background-color: lighten($background-color, 2%);
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  tr:hover {
+    background-color: rgba($primary-color, 0.05);
+  }
+
+  &__current {
+    background-color: rgba($primary-color, 0.1) !important;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,61 @@
+@import './variables';
+@import './mixins';
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  
+  @include mobile {
+    order: -1;
+  }
+}
+
+// Animazioni specifiche per l'app
+.number-transition-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.number-transition-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity $transition-normal, transform $transition-normal;
+}
+
+// Responsive improvements
+@include mobile {
+  .header__content {
+    flex-direction: column;
+    gap: $spacing-md;
+    text-align: center;
+  }
+  
+  .main-column,
+  .sidebar {
+    gap: $spacing-md;
+  }
+}
+
+// Stili per il layout a griglia migliorato
+.grid--sidebar {
+  @include tablet {
+    gap: $spacing-md;
+  }
+  
+  @include mobile {
+    gap: $spacing-sm;
+  }
+}

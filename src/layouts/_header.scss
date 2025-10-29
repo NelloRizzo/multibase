@@ -1,0 +1,22 @@
+.header {
+  background-color: $surface-color;
+  box-shadow: $shadow-sm;
+  position: sticky;
+  top: 0;
+  z-index: $z-dropdown;
+
+  &__content {
+    @include flex-between;
+    padding: $spacing-md 0;
+  }
+
+  &__title {
+    margin-bottom: 0;
+    color: $primary-color;
+  }
+
+  &__nav {
+    display: flex;
+    gap: $spacing-lg;
+  }
+}

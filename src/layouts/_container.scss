@@ -1,0 +1,23 @@
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+
+  &--fluid {
+    max-width: none;
+  }
+
+  &--narrow {
+    max-width: 800px;
+  }
+
+  @include mobile {
+    padding: 0 $spacing-md;
+  }
+}
+
+.main-content {
+  min-height: calc(100vh - 200px);
+  padding: $spacing-xl 0;
+}

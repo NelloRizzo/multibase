@@ -1,0 +1,187 @@
+@import '../../variables';
+@import '../../mixins';
+
+.base-selector {
+  &__radio-group {
+    margin-bottom: $spacing-lg;
+    
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__dropdown-group {
+    display: none;
+    
+    @include mobile {
+      display: block;
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: $spacing-md;
+    font-weight: 600;
+    color: $text-primary;
+    font-size: $font-size-lg;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+    
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__option {
+    @include card-base;
+    padding: $spacing-md;
+    border: 2px solid $border-color;
+    cursor: pointer;
+    transition: all $transition-normal;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      border-color: $primary-color;
+      transform: translateY(-2px);
+      box-shadow: $shadow-md;
+    }
+
+    &--active {
+      border-color: $primary-color;
+      background: linear-gradient(135deg, rgba($primary-color, 0.05), rgba($primary-color, 0.1));
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+      }
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+
+    &-header {
+      @include flex-between;
+    }
+
+    &-label {
+      font-weight: 600;
+      color: $text-primary;
+      font-size: $font-size-base;
+    }
+
+    &-badge {
+      background: $primary-color;
+      color: white;
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $border-radius-sm;
+      font-size: $font-size-sm;
+      font-weight: bold;
+    }
+
+    &-details {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+    }
+
+    &-symbol {
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      color: $secondary-color;
+      font-size: $font-size-sm;
+      background: rgba($secondary-color, 0.1);
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $border-radius-sm;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    &-description {
+      color: $text-secondary;
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__radio {
+    position: absolute;
+    opacity: 0;
+    
+    &:focus + .base-selector__option-content {
+      outline: 2px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+
+  &__select {
+    width: 100%;
+    margin-bottom: $spacing-md;
+  }
+
+  &__info {
+    padding: $spacing-md;
+    background: rgba($primary-color, 0.05);
+    border-radius: $border-radius-md;
+    border-left: 4px solid $primary-color;
+    
+    @include mobile {
+      padding: $spacing-sm;
+    }
+  }
+
+  &__current-info {
+    h4 {
+      margin-bottom: $spacing-sm;
+      color: $primary-color;
+    }
+
+    p {
+      margin-bottom: $spacing-xs;
+      font-size: $font-size-sm;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    strong {
+      color: $text-primary;
+    }
+  }
+}
+
+// Animazione per il cambio base
+.base-transition-enter {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.base-transition-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: all $transition-normal;
+}
+
+.base-transition-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.base-transition-exit-active {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all $transition-normal;
+}

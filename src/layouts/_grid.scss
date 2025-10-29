@@ -1,0 +1,24 @@
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+
+  &--2cols {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  &--3cols {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  &--sidebar {
+    grid-template-columns: 1fr 300px;
+    
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}

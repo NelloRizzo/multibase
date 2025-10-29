@@ -1,0 +1,46 @@
+.control-panel {
+  @include card-base;
+  margin-bottom: $spacing-lg;
+
+  &__title {
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+  }
+
+  &__group {
+    margin-bottom: $spacing-lg;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.base-selector {
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+}
+
+.history-panel {
+  @include card-base;
+
+  &__item {
+    padding: $spacing-sm;
+    border-left: 3px solid $border-color;
+    margin-bottom: $spacing-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+      border-left-color: $primary-color;
+      background-color: rgba($primary-color, 0.05);
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
